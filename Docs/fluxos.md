@@ -23,6 +23,5 @@ autoescala pararam antes de X: entre 32k e 44k no compose (etapas 07 e 08) e ent
 Kubernetes (etapa 10). Na última rodada no Kubernetes, o limite provável, ainda não isolado, é o
 lock da linha quente do `eventcap`.
 
-[Abrir em tela cheia](pathname:///embed/fluxos.html)
+[Abrir o diagrama](./fluxos.html)
 
-<iframe src="/embed/fluxos.html" title="Fluxo de dados" loading="lazy" style={{width: "100%", height: "85vh", border: 0, borderRadius: 8}}></iframe>
