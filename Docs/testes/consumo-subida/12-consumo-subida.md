@@ -230,3 +230,8 @@ Na leitura direta, os microsserviços custam cerca de 4× a memória e 3,5–4×
 o +1. Escalar tudo em +1 pesa mais em valor absoluto nos microsserviços (+2,3 GB contra +0,4 GB), porque são 6
 JVMs contra 1. Para crescer só o gargalo, porém, basta replicar um serviço, a 220–430 MB cada (7–15 % do bloco),
 enquanto o monólito sempre replica o app inteiro (57 % do bloco).
+
+## Continuação
+
+A [etapa 13](/testes/consumo-subida/subida-paralela) sobe o mesmo bloco de uma vez, em vez de um container por vez,
+e mede o tempo até a stack ficar pronta e a disputa de CPU entre as JVMs.

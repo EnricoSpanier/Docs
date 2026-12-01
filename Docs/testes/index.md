@@ -18,6 +18,6 @@ A série do experimento roda o mesmo protocolo (matriz CAS × ingênuo para o ov
 | [R5 com o banco remoto](/testes/r5-db-remoto) | O código e as imagens da Rodada 5, com só o `db` num Dell dedicado (pooler e serviços no host) | #227 | feito |
 | [Kubernetes com o banco remoto](/testes/k8s) | A branch `K8s` (#197/#205) num cluster kind, com KEDA/HPA, trilhas de balanceamento e o banco no Dell | #228, #237 | feito |
 | [Teste longo (soak)](/testes/soak) | O cluster Kubernetes (trilha b1, banco no Dell) com os 5 tipos de carga e o Mailpit no lugar do SMTP | #232 | feito |
-| [Consumo de subida](/testes/consumo-subida) | Sem carga: microsserviços atuais × monólito pré-#32, container por container, no Docker Desktop do host | — | feito |
+| [Consumo de subida](/testes/consumo-subida) | Sem carga: microsserviços atuais × monólito pré-#32, container por container (etapa 12) e tudo de uma vez (etapa 13), no Docker Desktop do host | — | feito |
 
 O que vale para todos os pontos fica em [Método e ferramentas](/testes/metodo/setup) (setup do gerador, tipos de teste, harness e testes manuais). A seção do artigo está em [Artigo](/testes/artigo/experimento-monolito), e o índice das etapas em [Índice das etapas](/testes/etapas).
