@@ -7,3 +7,4 @@ Quanto custa subir cada container, o bloco inicial inteiro e cada instância a m
 ## Páginas
 
 - [12-consumo-subida — microsserviços × monólito](/testes/consumo-subida/consumo-subida)
+- [Plano: subida em paralelo (etapa 13, não executado)](/testes/consumo-subida/plano-subida-paralela)
