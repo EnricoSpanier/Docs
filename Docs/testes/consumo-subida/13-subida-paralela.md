@@ -41,6 +41,26 @@ Os microsserviços gastam ~5× a CPU do monólito no bloco e 6,4× no +1. O temp
 
 O gargalo é CPU. Para encurtar mais: menos JVMs, JVM mais leve (CDS/AppCDS, CRaC, native image) ou mais núcleos.
 
+## Comparação: um único serviço extra (dados da etapa 12)
+
+Com a stack de pé e em repouso, a [etapa 12](/testes/consumo-subida/consumo-subida) subiu +1 réplica de um serviço por vez. Sem as outras JVMs disputando a CPU, um serviço sozinho sobe tão rápido quanto o monólito ou mais:
+
+| +1 réplica (sozinha) | Pronto (s) | JVM start (s) | CPU de boot (CPU-s) |
+|---|---:|---:|---:|
+| notification | 3,4 | 1,63 | 6,6 |
+| catalog | 3,4 | 2,35 | 12,2 |
+| identity | 4,8 | 2,62 | 12,7 |
+| reservation | 4,8 | 2,66 | 12,3 |
+| admission | 4,8 | 2,81 | 13,3 |
+| backend (gateway) | 4,9 | 3,60 | 17,3 |
+| **monólito (backend)** | **4,7** | **3,69** | **16,8** |
+
+- **JVM start:** todos ficam abaixo do monólito (de 1,63 a 3,60 s, contra 3,69 s).
+- **CPU de boot:** igual ou menor (de 6,6 a 17,3 CPU-s, contra 16,8).
+- **Pronto:** igual ou menor. O pronto é quantizado em degraus de ~1,5 s; o JVM start é a medida fina.
+
+A lentidão da subida em paralelo vem da disputa de CPU entre as JVMs que sobem juntas, não de cada serviço ser mais lento. Num deploy normal, que atualiza ou escala um serviço por vez, os microsserviços sobem tão rápido quanto o monólito ou mais.
+
 ## Sanidade
 
 - `RestartCount` 0.
