@@ -10,3 +10,4 @@ Na etapa 13 a stack sobe de uma vez (`up -d --wait`). Com `start_interval` de 1 
 
 - [12-consumo-subida — microsserviços × monólito](/testes/consumo-subida/consumo-subida)
 - [Etapa 13: subida em paralelo, microsserviços × monólito](/testes/consumo-subida/subida-paralela)
+- [Plano da etapa 13 (subida em paralelo)](/testes/consumo-subida/plano-subida-paralela)
