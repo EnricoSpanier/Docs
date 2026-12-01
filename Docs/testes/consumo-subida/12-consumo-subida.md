@@ -185,3 +185,48 @@ Em `Projeto/carga/results/12-consumo-subida/`:
 - `brutos/descartados/`: as tentativas abortadas pelo bug do prazo.
 - `resumo.md`: as tabelas, geradas pelo script.
 - `manifesto.txt`: imagens, commits e hashes.
+
+## Somatória: comparativo direto
+
+Os quatro cenários lado a lado. "+1" quer dizer uma instância a mais **de cada serviço que escala**. No monólito,
+isso é 1 réplica do `backend`. Nos microsserviços, são 6 réplicas: `identity`, `catalog`, `reservation`,
+`admission`, `notification` e `backend` (o `stock` fica fixo em 1, #231). Os blocos são os das tabelas acima, sem
+o mailpit e o frontend.
+
+| | Monólito | Microsserviços | MS ÷ Mono | Monólito +1 | Microsserviços +1 | MS+1 ÷ Mono+1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Containers | 4 | 12 | 3,0× | 5 | 18 | 3,6× |
+| Memória privada (anon) | 774 MB | 2.966 MB | 3,8× | 1.216 MB | 5.303 MB | 4,4× |
+| Memória total (mem) | 1.012 MB | 4.511 MB | 4,5× | 1.572 MB | 6.624 MB | 4,2× |
+| CPU de boot | 29,1 CPU-s | 103,3 CPU-s | 3,5× | 45,9 CPU-s | 177,7 CPU-s | 3,9× |
+| CPU ociosa (% de 1 núcleo) | 6,0 % | 60,9 % | 10,2× | 8,1 % | 69,9 % | 8,7× |
+| Subida sequencial | 24,5 s | 62,6 s | 2,6× | 29,2 s | 88,7 s | 3,0× |
+
+**Quanto o +1 acrescenta a cada bloco:**
+
+| | Monólito → Monólito +1 | Microsserviços → Microsserviços +1 |
+|---|---:|---:|
+| Containers | +1 | +6 |
+| Memória privada (anon) | +442 MB (+57 %) | +2.337 MB (+79 %) |
+| Memória total (mem) | +560 MB (+55 %) | +2.113 MB (+47 %) |
+| CPU de boot | +16,8 CPU-s (+58 %) | +74,4 CPU-s (+72 %) |
+| CPU ociosa | +2,1 pontos (+34 %) | +9,0 pontos (+15 %) |
+| Subida sequencial | +4,7 s (+19 %) | +26,1 s (+42 %) |
+
+Como os valores do +1 foram somados:
+
+- **anon:** o bloco mais o Δtotal de anon de cada réplica, ou seja, quanto o project inteiro cresceu em cada
+  passo. Isso inclui a deriva dos vizinhos (ver Ressalvas). Só pelo anon próprio das réplicas, daria 1.212 MB e
+  5.053 MB (4,2×).
+- **mem, CPU de boot, CPU ociosa e subida:** o bloco mais o valor próprio de cada réplica nova. O CSV não tem um
+  Δtotal de `mem`.
+- **CPU ociosa:** soma só a CPU das réplicas. A CPU que os vizinhos passam a gastar a mais (no monólito, o
+  `supabase-pooler` sobe de ~2,1 % para ~2,7–3,0 % com a 2ª réplica) não entra. Por isso, os dois "+1" estão um
+  pouco subestimados nessa linha.
+- **Subida sequencial:** soma os "pronto", supondo que um container sobe depois do outro, como o script faz. Uma
+  subida em paralelo seria mais curta.
+
+Na leitura direta, os microsserviços custam cerca de 4× a memória e 3,5–4× a CPU de boot do monólito, com ou sem
+o +1. Escalar tudo em +1 pesa mais em valor absoluto nos microsserviços (+2,3 GB contra +0,4 GB), porque são 6
+JVMs contra 1. Para crescer só o gargalo, porém, basta replicar um serviço, a 220–430 MB cada (7–15 % do bloco),
+enquanto o monólito sempre replica o app inteiro (57 % do bloco).
